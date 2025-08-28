@@ -1,0 +1,169 @@
+/* --- Variables y Estilos Globales --- */
+:root {
+    --color-kast: #0d47a1;     /* Azul oscuro para Kast */
+    --color-matthei: #1565c0;  /* Azul intermedio para Matthei */
+    --color-jara: #00796b;      /* Verde azulado para Jara */
+    --color-pro: #27ae60;      /* Verde para "A Favor" */
+    --color-con: #c0392b;      /* Rojo para "En Contra" */
+    --color-background: #f4f7f6;
+    --color-text: #333;
+    --font-titles: 'Oswald', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* --- Encabezado Principal --- */
+.main-header {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: white;
+    border-bottom: 3px solid #ddd;
+}
+
+.main-header h1 {
+    font-family: var(--font-titles);
+    font-size: 2.8em;
+    color: #2c3e50;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 10px auto 0;
+}
+
+/* --- Contenedor del Dashboard --- */
+.dashboard-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: wrap; /* Esencial para que se adapte a móviles */
+}
+
+/* --- Tarjeta de Candidato --- */
+.candidate-card {
+    flex: 1;
+    min-width: 320px;
+    max-width: 400px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    overflow: hidden; /* Para que el borde de color no se salga */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Borde de color distintivo para cada candidato */
+#kast { border-top: 6px solid var(--color-kast); }
+#matthei { border-top: 6px solid var(--color-matthei); }
+#jara { border-top: 6px solid var(--color-jara); }
+
+.candidate-card h2 {
+    font-family: var(--font-titles);
+    font-size: 2em;
+    padding: 20px 25px 5px 25px;
+    text-align: center;
+}
+
+.party-name {
+    text-align: center;
+    color: #7f8c8d;
+    font-style: italic;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- Secciones de Tema --- */
+.topic-section {
+    padding: 20px 25px;
+    border-bottom: 1px solid #eee;
+}
+.topic-section:last-of-type {
+    border-bottom: none;
+}
+
+.topic-section h3 {
+    font-family: var(--font-titles);
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- Puntos a Favor y en Contra --- */
+.point {
+    font-size: 0.95em;
+    position: relative;
+    padding-left: 25px;
+}
+
+.point:not(:last-child) {
+    margin-bottom: 15px;
+}
+
+.point strong {
+    font-weight: 700;
+}
+
+.point.pro strong {
+    color: var(--color-pro);
+}
+.point.con strong {
+    color: var(--color-con);
+}
+
+/* Iconos de "check" y "cruz" */
+.point::before {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+.point.pro::before {
+    content: '✔';
+    color: var(--color-pro);
+}
+.point.con::before {
+    content: '✖';
+    color: var(--color-con);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    color: #95a5a6;
+    background-color: #34495e;
+}
+footer p {
+    color: #ecf0f1;
+}
+
+/* --- Ajustes para Móviles --- */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+    .main-header h1 {
+        font-size: 2em;
+    }
+}
